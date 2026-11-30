@@ -877,3 +877,27 @@ galleryKeys.forEach((k,i)=>{if(k===key && gallery.children[i])gallery.children[i
 if(key==="back"||key==="lineup"){const title=key==="back"?"Beautiful Damage — Back cover":"VELORA RIFT — The five-member lineup";const b=document.createElement("button");b.className="art";const img=document.createElement("img");img.src=src;img.alt=title;img.loading="lazy";const label=document.createElement("span");label.textContent=title;b.append(img,label);b.onclick=()=>{$("#modal-title").textContent=title;$("#modal-img").src=src;$("#modal-img").alt=title;dialog.showModal()};gallery.append(b)}
 }
 })();
+
+/* Latest Beautiful Damage five-member cover. Keep the embedded originals if the file is not uploaded yet. */
+(()=>{
+ const src=new URL("beautiful-damage-latest.jpg",document.baseURI).href;
+ const cover=new Image();
+ cover.onload=()=>{
+  const keys=["album","band"];
+  const old=new Set(keys.map(key=>ART[key]).filter(Boolean));
+  for(const key of keys){
+   ART[key]=src;
+   document.querySelectorAll(`[data-art="${key}"]`).forEach(el=>{el.src=src;el.hidden=false;});
+  }
+  document.querySelectorAll("img").forEach(img=>{if(old.has(img.getAttribute("src"))||old.has(img.src))img.src=src;});
+  tracks.querySelectorAll("button.track").forEach((b,i)=>{if(keys.includes(TRACKS[i].art))b.querySelector("img").src=src;});
+  if(keys.includes(TRACKS[selected].art))$("#playing-art").src=src;
+  const albumButton=gallery.children[0];
+  if(albumButton){
+   const img=albumButton.querySelector("img");
+   if(img)img.src=src;
+   albumButton.onclick=()=>{$("#modal-title").textContent="Beautiful Damage — Album cover";$("#modal-img").src=src;$("#modal-img").alt="VELORA RIFT — Beautiful Damage";dialog.showModal();};
+  }
+ };
+ cover.src=src;
+})();
