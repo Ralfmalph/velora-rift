@@ -901,3 +901,18 @@ if(key==="back"||key==="lineup"){const title=key==="back"?"Beautiful Damage — 
  };
  cover.src=src;
 })();
+
+
+/* New official lineup promotional poster */
+(()=>{
+ const src=new URL("beautiful-damage-promo.svg",document.baseURI).href;
+ const title="Beautiful Damage — Official lineup promotional poster";
+ const b=document.createElement("button");
+ b.className="art";
+ const img=document.createElement("img");
+ img.src=src;img.alt=title;img.loading="lazy";
+ const label=document.createElement("span");label.textContent=title;
+ b.append(img,label);
+ b.onclick=()=>{$("#modal-title").textContent=title;$("#modal-img").src=src;$("#modal-img").alt=title;dialog.showModal()};
+ gallery.append(b);
+})();
